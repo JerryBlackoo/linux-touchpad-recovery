@@ -1,0 +1,21 @@
+[Unit]
+Description=Keep the Synaptics 06CB:CEF5 I2C controller awake during runtime
+After=systemd-udev-trigger.service
+StartLimitIntervalSec=90
+StartLimitBurst=8
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 -I /usr/local/sbin/touchpad-keepalive on
+ExecStop=/usr/bin/python3 -I /usr/local/sbin/touchpad-keepalive off
+Restart=on-failure
+RestartSec=5s
+TimeoutStartSec=15s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

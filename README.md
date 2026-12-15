@@ -40,6 +40,12 @@ flowchart TD
 | 实际写了什么、如何恢复、如何验证、失败怎么办？ | [修复与复测](docs/recovery.md) |
 | 想检查实现或跑测试 | [Python 工具](touchpad.py) · [离线测试](tests/test_touchpad.py) |
 
+## 空闲或开盖后，单指双击无法选词
+
+如果双指手势正常，但必须先点一次外接鼠标左键才能双击选词，可参考[控制器保活实验与安装说明](docs/keepalive.md)。[保活脚本](keepalive.py)用 `python3 keepalive.py status` 只读查看电源状态，也可通过 [systemd 服务](touchpad-keepalive.service)在开机时启用。
+
+实测控制器能保持唤醒，尚未确认它进入省电状态就是双击失效的原因。保活可能增加耗电，停用服务可恢复自动省电。
+
 ## 在同款触控板上排查
 
 手册的思路适用于其他设备。**工具只接受本案例的 `i2c-SYNACEF5:00`、`06CB:CEF5` 和对应的驱动及接口**。事件编号会变，工具每次从 sysfs 查找。采样器面向 x86_64 Linux 和 64 位 Python 3.10+，只用标准库。
